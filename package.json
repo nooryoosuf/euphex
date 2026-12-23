@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "fetch-dex": "node scripts/fetch-dex-art.mjs",
+    "fetch-meta": "node scripts/fetch-meta.mjs",
     "fetch-art": "node scripts/fetch-hero-art.mjs",
     "fetch-mlbb": "node scripts/fetch-mlbb-assets.mjs"
   },

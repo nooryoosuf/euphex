@@ -124,8 +124,13 @@ export function useMetaData() {
         Array.isArray((candidate as MetaDataset).heroes) &&
         (candidate as MetaDataset).heroes.length > 0
       ) {
+        const next = candidate as MetaDataset;
+        // Only override bundled data if remote snapshot is newer
+        if (next.snapshot && SEED_META.snapshot && next.snapshot < SEED_META.snapshot) {
+          return false;
+        }
         if (active) {
-          setData(candidate as MetaDataset);
+          setData(next);
           setLiveSynced(true);
         }
         return true;

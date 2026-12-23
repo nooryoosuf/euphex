@@ -1,0 +1,41 @@
+name: Sync MLBB Meta Stats
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (09:00 Maldives time)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-meta
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest MLBB ranked meta stats
+        run: node scripts/fetch-meta.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet src/data/meta.json; then
+            echo "No meta changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/meta.json
+          git commit -m "chore(meta): auto-update MLBB ranked meta stats"
+          git push
