@@ -20,8 +20,25 @@ export function AurexLogo({ className = "size-8" }: { className?: string }) {
   );
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export function XorexLogo({ className = "size-8" }: { className?: string }) {
+  return (
+    <img
+      src={`${BASE}/logos/xorex.png`}
+      alt=""
+      aria-hidden="true"
+      className={className}
+    />
+  );
+}
+
 /** Team logo by squad slug. Euphex is the default (org brand). */
 export function TeamLogo({ slug, className = "size-8" }: { slug: string; className?: string }) {
-  if (slug === "aurex") return <AurexLogo className={className} />;
+  const key = slug.toLowerCase();
+  if (key === "aurex") return <AurexLogo className={className} />;
+  if (key === "xorex" || key.includes("xorex") || key === "xrx") {
+    return <XorexLogo className={className} />;
+  }
   return <EuphexLogo className={className} />;
 }

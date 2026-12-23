@@ -42,37 +42,121 @@ export function InsightsTab({
   tournaments?: Tournament[];
 }) {
   const [rows, setRows] = useState<PageviewRow[]>([]);
+  const [exactTotalCount, setExactTotalCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [range, setRange] = useState<TimeRange>("all");
   const [tableExists, setTableExists] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copiedSql, setCopiedSql] = useState(false);
 
   const fetchStats = async () => {
     setLoading(true);
+    setErrorMsg(null);
     const sb = supabase();
     if (!sb) {
+      setErrorMsg("Supabase client is not configured.");
       setLoading(false);
       return;
     }
 
-    try {
-      const { data, error } = await sb
-        .from("pageviews")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(3000);
+    const PAGE_SIZE = 1000; // Supabase PostgREST caps single responses at 1,000 rows
+    const MAX_ROWS = 50000;
+    const COLUMNS = "id, path, referrer, device, session_id, created_at";
 
-      if (error) {
-        if (error.code === "42P01" || error.message?.includes("does not exist")) {
+    try {
+      const first = await sb
+        .from("pageviews")
+        .select(COLUMNS, { count: "exact" })
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(0, PAGE_SIZE - 1);
+
+      if (first.error) {
+        const msg = first.error.message || "";
+        const missing =
+          first.error.code === "42P01" ||
+          first.error.code === "PGRST205" ||
+          msg.includes("does not exist") ||
+          msg.includes("Could not find the table");
+        if (missing) {
           setTableExists(false);
+        } else {
+          setErrorMsg(msg || "Failed to load analytics data.");
         }
         setRows([]);
-      } else {
-        setTableExists(true);
-        setRows((data as PageviewRow[]) || []);
+        setExactTotalCount(null);
+        return;
       }
-    } catch {
-      setTableExists(false);
+
+      setTableExists(true);
+      const collected: PageviewRow[] = [...((first.data as PageviewRow[]) || [])];
+      const total = typeof first.count === "number" ? first.count : null;
+      setExactTotalCount(total);
+
+      if (total !== null && total > collected.length) {
+        const target = Math.min(total, MAX_ROWS);
+        const offsets: number[] = [];
+        for (let from = PAGE_SIZE; from < target; from += PAGE_SIZE) {
+          offsets.push(from);
+        }
+
+        const CONCURRENCY = 5;
+        for (let i = 0; i < offsets.length; i += CONCURRENCY) {
+          const slice = offsets.slice(i, i + CONCURRENCY);
+          const results = await Promise.all(
+            slice.map((from) =>
+              sb
+                .from("pageviews")
+                .select(COLUMNS)
+                .order("created_at", { ascending: false })
+                .order("id", { ascending: false })
+                .range(from, Math.min(from + PAGE_SIZE - 1, target - 1))
+            )
+          );
+          for (const res of results) {
+            if (res.error) {
+              setErrorMsg(res.error.message || "Some analytics pages failed to load.");
+              continue;
+            }
+            if (res.data?.length) {
+              collected.push(...(res.data as PageviewRow[]));
+            }
+          }
+        }
+      } else if (total === null && collected.length === PAGE_SIZE) {
+        // Fallback if exact count header is unavailable: paginate sequentially until exhausted
+        let from = PAGE_SIZE;
+        while (from < MAX_ROWS) {
+          const next = await sb
+            .from("pageviews")
+            .select(COLUMNS)
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: false })
+            .range(from, from + PAGE_SIZE - 1);
+          if (next.error) {
+            setErrorMsg(next.error.message || "Some analytics pages failed to load.");
+            break;
+          }
+          const batch = (next.data as PageviewRow[]) || [];
+          collected.push(...batch);
+          if (batch.length < PAGE_SIZE) break;
+          from += PAGE_SIZE;
+        }
+      }
+
+      // Deduplicate by id in case new pageviews arrived while paginating
+      const seen = new Set<number>();
+      const uniqueRows: PageviewRow[] = [];
+      for (const r of collected) {
+        if (!seen.has(r.id)) {
+          seen.add(r.id);
+          uniqueRows.push(r);
+        }
+      }
+
+      setRows(uniqueRows);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to load analytics data.");
     } finally {
       setLoading(false);
     }
@@ -86,8 +170,10 @@ export function InsightsTab({
   const filteredRows = useMemo(() => {
     if (range === "all") return rows;
     const now = Date.now();
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
     const cutoffs: Record<TimeRange, number> = {
-      today: now - 24 * 60 * 60 * 1000,
+      today: startOfToday.getTime(),
       "7d": now - 7 * 24 * 60 * 60 * 1000,
       "30d": now - 30 * 24 * 60 * 60 * 1000,
       all: 0,
@@ -97,12 +183,20 @@ export function InsightsTab({
   }, [rows, range]);
 
   // Aggregate metrics
-  const totalViews = filteredRows.length;
-  const uniqueSessions = new Set(filteredRows.map((r) => r.session_id || r.id)).size;
+  const totalViews =
+    range === "all" && exactTotalCount !== null
+      ? Math.max(exactTotalCount, filteredRows.length)
+      : filteredRows.length;
+  const breakdownTotal = filteredRows.length;
+  const uniqueSessions = new Set(
+    filteredRows.map((r) => (r.session_id && r.session_id !== "anon" ? r.session_id : r.id))
+  ).size;
 
   const todayCount = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    return rows.filter((r) => r.created_at?.startsWith(today)).length;
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const cutoff = startOfToday.getTime();
+    return rows.filter((r) => +new Date(r.created_at) >= cutoff).length;
   }, [rows]);
 
   // Devices
@@ -117,14 +211,16 @@ export function InsightsTab({
     return counts;
   }, [filteredRows]);
 
-  const mobilePct = totalViews ? Math.round(((deviceCounts.mobile + deviceCounts.tablet) / totalViews) * 100) : 0;
-  const desktopPct = totalViews ? Math.round((deviceCounts.desktop / totalViews) * 100) : 0;
+  const mobilePct = breakdownTotal
+    ? Math.round(((deviceCounts.mobile + deviceCounts.tablet) / breakdownTotal) * 100)
+    : 0;
+  const desktopPct = breakdownTotal ? 100 - mobilePct : 0;
 
   // Top Pages
   const topPages = useMemo(() => {
     const map = new Map<string, number>();
     for (const r of filteredRows) {
-      const cleanPath = r.path.replace(/\/+$/, "") || "/";
+      const cleanPath = (r.path || "/").split("?")[0].replace(/\/+$/, "") || "/";
       map.set(cleanPath, (map.get(cleanPath) || 0) + 1);
     }
     return Array.from(map.entries())
@@ -215,7 +311,7 @@ create policy "Allow reading pageviews"
     const rowsCsv = topPages
       .map(({ path, count }) => {
         const { label } = resolvePageName(path);
-        const pct = totalViews ? ((count / totalViews) * 100).toFixed(1) : "0";
+        const pct = breakdownTotal ? ((count / breakdownTotal) * 100).toFixed(1) : "0";
         return `"${path}","${label.replace(/"/g, '""')}",${count},${pct}%`;
       })
       .join("\n");
@@ -290,6 +386,20 @@ create policy "Allow reading pageviews"
           )}
         </div>
       </div>
+
+      {/* Error Banner */}
+      {errorMsg && (
+        <div className="border border-red-400/30 bg-red-400/5 px-4 py-3 rounded text-xs text-red-200 flex items-center justify-between gap-4">
+          <span>Analytics error: {errorMsg}</span>
+          <button
+            type="button"
+            onClick={fetchStats}
+            className="underline font-bold text-red-100 hover:text-white cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* SQL Setup Notice if table does not exist */}
       {!tableExists && (
@@ -399,7 +509,7 @@ create policy "Allow reading pageviews"
             <div className="divide-y divide-white/5">
               {topPages.slice(0, 15).map(({ path, count }, index) => {
                 const { label, badge } = resolvePageName(path);
-                const pct = totalViews ? Math.round((count / totalViews) * 100) : 0;
+                const pct = breakdownTotal ? Math.round((count / breakdownTotal) * 100) : 0;
                 return (
                   <div key={path} className="p-4 flex items-center gap-4 hover:bg-white/[0.02] transition-colors">
                     <span className="font-mono text-xs font-bold text-white/30 w-5 text-right shrink-0">
@@ -470,7 +580,7 @@ create policy "Allow reading pageviews"
             ) : (
               <div className="divide-y divide-white/5">
                 {topReferrers.slice(0, 8).map(({ source, count }) => {
-                  const pct = totalViews ? Math.round((count / totalViews) * 100) : 0;
+                  const pct = breakdownTotal ? Math.round((count / breakdownTotal) * 100) : 0;
                   return (
                     <div key={source} className="p-3.5 px-5 flex items-center justify-between hover:bg-white/[0.02]">
                       <div className="flex items-center gap-2.5">
