@@ -96,6 +96,7 @@ export const SECTION_BG: Record<string, string> = {
   matches: IMAGES.hanzo,
   tournaments: IMAGES.aurora,
   news: IMAGES.luoyi,
+  meta: IMAGES.zetian,
   media: IMAGES.lesley,
   about: IMAGES.aamon,
   community: IMAGES.kagura,

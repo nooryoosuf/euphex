@@ -53,6 +53,7 @@ export const siteConfig = {
       { label: "Players", href: "/players" },
       { label: "Matches", href: "/matches" },
       { label: "Tournaments", href: "/tournaments" },
+      { label: "Meta", href: "/meta" },
       { label: "News", href: "/news" },
       { label: "Request Scrim", href: "/scrim" },
       { label: "Recruitment", href: "/recruit" },

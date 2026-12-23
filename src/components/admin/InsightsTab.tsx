@@ -248,6 +248,7 @@ export function InsightsTab({
     if (path === "/teams") return { label: "Teams Overview", badge: "TEAMS" };
     if (path === "/tournaments") return { label: "Tournaments Index", badge: "EVENTS" };
     if (path === "/matches") return { label: "Matches Schedule & Results", badge: "MATCHES" };
+    if (path === "/meta") return { label: "Meta Heroes Board", badge: "META" };
 
     if (path.startsWith("/news/")) {
       const slug = path.replace("/news/", "");

@@ -8,6 +8,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { useContent } from "@/components/content";
 import { NewsCard } from "@/components/ui/cards";
 import { CommunityMosaic } from "@/components/home/CommunityMosaic";
+import { HeroOfTheDay } from "@/components/home/HeroOfTheDay";
+import { MetaBand } from "@/components/home/MetaBand";
 
 export default function Home() {
   const { news: NEWS } = useContent();
@@ -19,6 +21,8 @@ export default function Home() {
       <CompetingNext />
       <Results />
       <Squads />
+      <HeroOfTheDay />
+      <MetaBand />
       {/* Community teaser — editorial split, not a card */}
       <section className="border-y border-white/8 bg-[#090C12]" aria-label="Community">
         <div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:px-10 py-20 md:py-28 lg:grid-cols-2 lg:items-center">
