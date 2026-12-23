@@ -10,8 +10,8 @@ export function Squads() {
   const { teams: TEAMS, getTeamPlayers } = useContent();
   return (
     <section className="mx-auto max-w-[1400px] px-5 md:px-10 py-20 md:py-32" aria-label="Squads">
-      <SectionHeader index="02" label="The organization" title="TWO SQUADS. ONE STANDARD." href="/teams" linkLabel="All teams" />
-      <div className="grid gap-5 md:grid-cols-2">
+      <SectionHeader index="02" label="The organization" title="THREE SQUADS. ONE STANDARD." href="/teams" linkLabel="All teams" />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {TEAMS.map((t) => (
           <TeamCard key={t.slug} team={t} />
         ))}

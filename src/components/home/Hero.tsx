@@ -11,7 +11,7 @@ const HERO_ROTATE_MS = 20000;
 const HEADLINES: { lines: [string, string]; image: string }[] = [
   { lines: ["WE PLAY", "TO WIN."], image: IMAGES.hirara },
   { lines: ["BUILT FOR", "THE FIGHT."], image: IMAGES.badang },
-  { lines: ["TWO SQUADS.", "ONE STANDARD."], image: IMAGES.zetian },
+  { lines: ["THREE SQUADS.", "ONE STANDARD."], image: IMAGES.zetian },
   { lines: ["PLAY HARD.", "PLAY TOGETHER."], image: IMAGES.kagura },
   { lines: ["OWN THE", "LAND OF DAWN."], image: IMAGES.aurora },
 ];
@@ -214,7 +214,7 @@ export function Hero() {
           className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-8"
         >
           <p className="max-w-md text-base md:text-lg leading-relaxed text-white/70 drop-shadow-[0_1px_12px_rgba(0,0,0,0.8)]">
-            Two squads. One standard. {siteConfig.org.description}
+            Three squads. One standard. {siteConfig.org.description}
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/scrim">Request for scrims</Button>
@@ -227,7 +227,7 @@ export function Hero() {
           <ChevronDown className="size-4 animate-bounce" />
           <span className="label !text-[10px]">Scroll</span>
           <span className="h-px flex-1 bg-white/10" />
-          <span className="label !text-[10px] hidden md:inline">Season 2026 — Two squads</span>
+          <span className="label !text-[10px] hidden md:inline">Season 2026 — Three squads</span>
         </div>
       </motion.div>
     </section>

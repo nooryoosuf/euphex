@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Ticker items={["SEASON 2026", "7 CAMPAIGNS PLAYED", "TWO SQUADS", "ONE STANDARD", "PLAY HARD. PLAY TOGETHER."]} />
+      <Ticker items={["SEASON 2026", "7 CAMPAIGNS PLAYED", "THREE SQUADS", "ONE STANDARD", "PLAY HARD. PLAY TOGETHER."]} />
       <CompetingNext />
       <Results />
       <Squads />

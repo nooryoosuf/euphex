@@ -109,12 +109,14 @@ export const SECTION_BG: Record<string, string> = {
 export const TEAM_BG: Record<string, string> = {
   euphex: IMAGES.beatrix,
   aurex: IMAGES.benedetta,
+  xorex: `${BASE}/assets/mlbb/heroes/dori/seabreeze-whimsy.webp`,
 };
 
 /** Squad card covers. */
 export const TEAM_CARD_ART: Record<string, string> = {
   euphex: IMAGES.beatrix,
   aurex: IMAGES.xavier,
+  xorex: `${BASE}/assets/mlbb/heroes/dori/default.webp`,
 };
 
 /** Homepage community teaser — four photo boxes. */
