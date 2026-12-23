@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   "/find-your-hero",
   "/matches",
   "/media",
+  "/meta",
   "/most-likely",
   "/news",
   "/players",
@@ -35,8 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE}${route === "/" ? "/" : `${route}/`}`,
     lastModified: now,
-    changeFrequency: route === "/" ? "daily" : "weekly",
-    priority: route === "/" ? 1 : route === "/teams" || route === "/players" ? 0.9 : 0.7,
+    changeFrequency: route === "/" || route === "/meta" ? "daily" : "weekly",
+    priority: route === "/" ? 1 : route === "/teams" || route === "/players" || route === "/meta" ? 0.9 : 0.7,
   }));
 
   for (const t of TEAMS) {
