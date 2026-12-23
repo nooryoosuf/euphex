@@ -2198,6 +2198,31 @@ export const DEX_HEROES: Record<string, DexHero> = {
       "banRate": 1.24,
       "pickRate": 0.28
     }
+  },
+  "dori": {
+    "portrait": "images/dex/dori-portrait.webp",
+    "icon": "images/dex/dori-icon.webp",
+    "splash": "assets/mlbb/heroes/dori/default.webp",
+    "skins": [
+      {
+        "name": "Shepherd of Smiles",
+        "img": "assets/mlbb/heroes/dori/default.webp"
+      },
+      {
+        "name": "Seabreeze Whimsy",
+        "img": "assets/mlbb/heroes/dori/seabreeze-whimsy.webp"
+      }
+    ],
+    "difficulty": 2,
+    "lanes": [
+      "Mid"
+    ],
+    "skills": [
+      "Merry Mark",
+      "Timid Courage",
+      "Banner Twirl",
+      "Starlit Parade"
+    ]
   }
 };
 export interface DexHeroLite { name: string; portrait: string; icon: string; lanes: string[]; difficulty: number | null; meta?: { tier: string; winRate: number; banRate: number; pickRate: number } }
@@ -2696,7 +2721,7 @@ export const ALL_HEROES: Record<string, DexHeroLite> = {
     "lanes": [
       "Mid"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   "dyrroth": {
     "name": "Dyrroth",

@@ -49,6 +49,7 @@ export const HEROES: Record<string, { lane: HeroEntry["lane"]; hue: number; labe
   xavier: { lane: "Mid Lane", hue: 250, label: "XA" },
   eudora: { lane: "Mid Lane", hue: 190, label: "EU" },
   kadita: { lane: "Mid Lane", hue: 175, label: "KA" },
+  dori: { lane: "Mid Lane", hue: 165, label: "DO" },
   // roast pool expansion
   tigreal: { lane: "Roam", hue: 25, label: "TI" },
   belerick: { lane: "Roam", hue: 140, label: "BE" },

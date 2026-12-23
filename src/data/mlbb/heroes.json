@@ -10055,10 +10055,27 @@
   "dori": {
     "id": "dori",
     "name": "Dori",
-    "image": "",
-    "width": 0,
-    "height": 0,
-    "skins": []
+    "image": "assets/mlbb/heroes/dori/default.webp",
+    "width": 1780,
+    "height": 1000,
+    "skins": [
+      {
+        "id": "shepherd-of-smiles",
+        "name": "Shepherd of Smiles",
+        "image": "assets/mlbb/heroes/dori/default.webp",
+        "width": 1780,
+        "height": 1000,
+        "downloaded": true
+      },
+      {
+        "id": "seabreeze-whimsy",
+        "name": "Seabreeze Whimsy",
+        "image": "assets/mlbb/heroes/dori/seabreeze-whimsy.webp",
+        "width": 1780,
+        "height": 1000,
+        "downloaded": true
+      }
+    ]
   },
   "hirara": {
     "id": "hirara",
