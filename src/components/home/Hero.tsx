@@ -2,22 +2,21 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { IMAGES } from "@/data/imagery";
 import { Button } from "@/components/ui/primitives";
+import { useContent } from "@/components/content";
 
 /** Slow looping hero — one statement, one world. */
 const HERO_ROTATE_MS = 20000;
-const HEADLINES: { lines: [string, string]; image: string }[] = [
-  { lines: ["WE PLAY", "TO WIN."], image: IMAGES.hirara },
-  { lines: ["BUILT FOR", "THE FIGHT."], image: IMAGES.badang },
-  { lines: ["THREE SQUADS.", "ONE STANDARD."], image: IMAGES.zetian },
-  { lines: ["PLAY HARD.", "PLAY TOGETHER."], image: IMAGES.kagura },
-  { lines: ["OWN THE", "LAND OF DAWN."], image: IMAGES.aurora },
-];
 const POOL = [IMAGES.hirara, IMAGES.badang, IMAGES.zetian, IMAGES.kagura, IMAGES.aurora];
 
 export function Hero() {
+  const { homeSettings } = useContent();
+  const headlines = homeSettings.heroHeadlines.map((h, i) => ({
+    lines: [h.line1, h.line2] as [string, string],
+    image: POOL[i % POOL.length],
+  }));
+
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -34,10 +33,10 @@ export function Hero() {
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches,
   );
   useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setHi((i) => (i + 1) % HEADLINES.length), HERO_ROTATE_MS);
+    if (reduce || headlines.length <= 1) return;
+    const t = setInterval(() => setHi((i) => (i + 1) % headlines.length), HERO_ROTATE_MS);
     return () => clearInterval(t);
-  }, [reduce]);
+  }, [reduce, headlines.length]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
     const fn = () => setIsMobile(mq.matches);
@@ -54,8 +53,9 @@ export function Hero() {
       im.src = src;
     });
   }, [reduce]);
-  const { lines, image: main } = HEADLINES[hi];
-  const dir = hi % 2 === 0 ? 1 : -1;
+  const safeHi = hi % Math.max(headlines.length, 1);
+  const { lines, image: main } = headlines[safeHi] ?? { lines: ["WE PLAY", "TO WIN."], image: POOL[0] };
+  const dir = safeHi % 2 === 0 ? 1 : -1;
 
   // flanking atmosphere — the next two images in the pool after the main one
   const poolIdx = POOL.indexOf(main);
@@ -140,13 +140,13 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="label text-[var(--accent)]"
         >
-          {siteConfig.org.fullName} — {siteConfig.org.game}
+          {homeSettings.heroEyebrow}
         </motion.p>
         <h1 className="font-display mt-5 font-bold leading-[0.9] tracking-tight text-[15vw] md:text-[9rem] drop-shadow-[0_2px_24px_rgba(0,0,0,0.7)]">
           <span className="sr-only">Euphex Esports — We play to win.</span>
           <AnimatePresence mode="wait" custom={dir}>
             <motion.span
-              key={hi}
+              key={safeHi}
               custom={dir}
               initial="hidden"
               animate="show"
@@ -156,7 +156,7 @@ export function Hero() {
               aria-hidden="true"
             >
               {lines.map((line, li) => (
-                <span key={`${hi}-${li}`} className="block overflow-hidden pb-1 -mb-1">
+                <span key={`${safeHi}-${li}`} className="block overflow-hidden pb-1 -mb-1">
                   <motion.span
                     className="block"
                     custom={dir}
@@ -181,14 +181,14 @@ export function Hero() {
           </AnimatePresence>
         </h1>
         {/* loop progress */}
-        {!reduce && (
+        {!reduce && headlines.length > 1 && (
           <div className="mt-6 flex items-center gap-3" aria-hidden="true">
             <span className="font-display text-sm font-bold tabular-nums text-white/60">
-              0{hi + 1} <span className="text-white/25">/ 0{HEADLINES.length}</span>
+              0{safeHi + 1} <span className="text-white/25">/ 0{headlines.length}</span>
             </span>
             <div className="h-px w-40 bg-white/15 overflow-hidden">
               <motion.span
-                key={`bar-${hi}`}
+                key={`bar-${safeHi}`}
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
                 transition={{ duration: HERO_ROTATE_MS / 1000, ease: "linear" }}
@@ -196,12 +196,12 @@ export function Hero() {
               />
             </div>
             <div className="flex gap-2">
-              {HEADLINES.map((_, i) => (
+              {headlines.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setHi(i)}
                   tabIndex={-1}
-                  className={`h-1.5 cursor-pointer transition-all ${i === hi ? "w-6 bg-[var(--accent)]" : "w-1.5 bg-white/25 hover:bg-white/50"}`}
+                  className={`h-1.5 cursor-pointer transition-all ${i === safeHi ? "w-6 bg-[var(--accent)]" : "w-1.5 bg-white/25 hover:bg-white/50"}`}
                 />
               ))}
             </div>
@@ -214,12 +214,12 @@ export function Hero() {
           className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-8"
         >
           <p className="max-w-md text-base md:text-lg leading-relaxed text-white/70 drop-shadow-[0_1px_12px_rgba(0,0,0,0.8)]">
-            Three squads. One standard. {siteConfig.org.description}
+            {homeSettings.heroSubtext}
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button href="/scrim">Request for scrims</Button>
+            <Button href="/scrim">{homeSettings.heroPrimaryCta}</Button>
             <Button href="/recruit" variant="ghost">
-              Join squad
+              {homeSettings.heroSecondaryCta}
             </Button>
           </div>
         </motion.div>
@@ -227,7 +227,7 @@ export function Hero() {
           <ChevronDown className="size-4 animate-bounce" />
           <span className="label !text-[10px]">Scroll</span>
           <span className="h-px flex-1 bg-white/10" />
-          <span className="label !text-[10px] hidden md:inline">Season 2026 — Three squads</span>
+          <span className="label !text-[10px] hidden md:inline">{homeSettings.heroScrollLabel}</span>
         </div>
       </motion.div>
     </section>

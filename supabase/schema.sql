@@ -166,3 +166,18 @@ drop policy if exists "pageviews insert" on pageviews;
 create policy "pageviews insert" on pageviews for insert with check (true);
 drop policy if exists "pageviews read" on pageviews;
 create policy "pageviews read" on pageviews for select using (true);
+
+-- ── SITE SETTINGS (Homepage Hero, Ticker & Stats) ──
+create table if not exists site_settings (
+  key text primary key,
+  value jsonb not null default '{}',
+  updated_at timestamptz not null default now()
+);
+
+alter table site_settings enable row level security;
+drop policy if exists "public read" on site_settings;
+create policy "public read" on site_settings for select using (true);
+drop policy if exists "auth write" on site_settings;
+create policy "auth write" on site_settings for all
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');

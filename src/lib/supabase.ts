@@ -7,8 +7,9 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type {
-  Match, MediaItem, NewsArticle, Player, Team, TimelineEvent, Tournament,
+  HomeSettings, Match, MediaItem, NewsArticle, Player, Team, TimelineEvent, Tournament,
 } from "@/data/types";
+import { DEFAULT_HOME_SETTINGS, mergeHomeSettings } from "@/data/homeSettings";
 import playersSeed from "@/data/players.json";
 import teamsSeed from "@/data/teams.json";
 import matchesSeed from "@/data/matches.json";
@@ -23,6 +24,7 @@ export interface ContentBundle {
   news: NewsArticle[];
   media: MediaItem[];
   timeline: TimelineEvent[];
+  homeSettings: HomeSettings;
 }
 
 export const seedBundle = (): ContentBundle => ({
@@ -33,6 +35,7 @@ export const seedBundle = (): ContentBundle => ({
   news: structuredClone((contentSeed as { news: NewsArticle[] }).news),
   media: structuredClone((contentSeed as { media: MediaItem[] }).media),
   timeline: structuredClone((contentSeed as { timeline: TimelineEvent[] }).timeline),
+  homeSettings: structuredClone(DEFAULT_HOME_SETTINGS),
 });
 
 let client: SupabaseClient | null = null;
@@ -204,6 +207,18 @@ export async function fetchLiveContent(): Promise<ContentBundle | null> {
     ]);
     const parts = [players, teams, matches, tournaments, news, media, timeline];
     if (parts.some((p) => p.error)) return null;
+
+    // Optional site_settings table — never blocks core content if not yet created
+    let homeSettings = structuredClone(DEFAULT_HOME_SETTINGS);
+    try {
+      const hs = await sb.from("site_settings").select("value").eq("key", "homepage").maybeSingle();
+      if (!hs.error && hs.data?.value) {
+        homeSettings = mergeHomeSettings(hs.data.value);
+      }
+    } catch {
+      /* keep defaults */
+    }
+
     return {
       players: (() => {
         const legacy = new Set(["kairo", "fe", "drift", "onyx", "wisp"]);
@@ -219,6 +234,7 @@ export async function fetchLiveContent(): Promise<ContentBundle | null> {
       news: (news.data as Row[]).map(mapNews),
       media: (media.data as Row[]).map(mapMedia),
       timeline: (timeline.data as Row[]).map(mapTimeline),
+      homeSettings,
     };
   } catch {
     return null;

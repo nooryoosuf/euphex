@@ -172,3 +172,30 @@ export interface TimelineEvent {
   title: string;
   text: string;
 }
+
+
+export interface HomeStatItem {
+  value: number;
+  suffix?: string;
+  label: string;
+}
+
+export interface HomeHeadlineItem {
+  line1: string;
+  line2: string;
+}
+
+export interface HomeSettings {
+  heroEyebrow: string;
+  heroHeadlines: HomeHeadlineItem[];
+  heroSubtext: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  heroScrollLabel: string;
+  tickerItems: string[];
+  squadsTitle: string;
+  orgStats: HomeStatItem[];
+  communityLine1: string;
+  communityLine2: string;
+  communitySubtext: string;
+}

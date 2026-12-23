@@ -7,10 +7,10 @@ import { TournamentCard, MatchCard } from "@/components/ui/cards";
 import { CountUp } from "@/components/ui/CountUp";
 
 export function Squads() {
-  const { teams: TEAMS, getTeamPlayers } = useContent();
+  const { teams: TEAMS, getTeamPlayers, homeSettings } = useContent();
   return (
     <section className="mx-auto max-w-[1400px] px-5 md:px-10 py-20 md:py-32" aria-label="Squads">
-      <SectionHeader index="02" label="The organization" title="THREE SQUADS. ONE STANDARD." href="/teams" linkLabel="All teams" />
+      <SectionHeader index="02" label="The organization" title={homeSettings.squadsTitle} href="/teams" linkLabel="All teams" />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {TEAMS.map((t) => (
           <TeamCard key={t.slug} team={t} />
@@ -18,15 +18,12 @@ export function Squads() {
       </div>
       {/* org totals strip */}
       <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 border-y border-white/8 py-8">
-        {[
-          { v: <CountUp to={105} />, l: "Matches played" },
-          { v: <CountUp to={71} suffix="%" />, l: "Org win rate" },
-          { v: <CountUp to={8} />, l: "Players" },
-          { v: <CountUp to={0} />, l: "Trophies" },
-        ].map((s, i) => (
-          <Reveal key={i} delay={i * 0.06}>
-            <p className="font-display text-4xl md:text-5xl font-bold tabular-nums">{s.v}</p>
-            <p className="label mt-2 text-white/40">{s.l}</p>
+        {homeSettings.orgStats.map((s, i) => (
+          <Reveal key={`${s.label}-${i}`} delay={i * 0.06}>
+            <p className="font-display text-4xl md:text-5xl font-bold tabular-nums">
+              <CountUp to={s.value} suffix={s.suffix} />
+            </p>
+            <p className="label mt-2 text-white/40">{s.label}</p>
           </Reveal>
         ))}
       </div>

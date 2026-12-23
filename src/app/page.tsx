@@ -12,12 +12,12 @@ import { HeroOfTheDay } from "@/components/home/HeroOfTheDay";
 import { MetaBand } from "@/components/home/MetaBand";
 
 export default function Home() {
-  const { news: NEWS } = useContent();
+  const { news: NEWS, homeSettings } = useContent();
   if (useLaunched()) return <ComingSoon />;
   return (
     <>
       <Hero />
-      <Ticker items={["SEASON 2026", "7 CAMPAIGNS PLAYED", "THREE SQUADS", "ONE STANDARD", "PLAY HARD. PLAY TOGETHER."]} />
+      <Ticker items={homeSettings.tickerItems} />
       <CompetingNext />
       <Results />
       <Squads />
@@ -29,12 +29,12 @@ export default function Home() {
           <Reveal>
             <p className="label text-[var(--accent)]">05 — Community</p>
             <h2 className="font-display mt-3 text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight">
-              SERIOUS GAME.
+              {homeSettings.communityLine1}
               <br />
-              NOT-SERIOUS WEBSITE.
+              {homeSettings.communityLine2}
             </h2>
             <p className="mt-5 max-w-md text-white/60 leading-relaxed">
-              Get roasted by the roster, find your hero, rate your main, and vote on who&apos;s actually throwing the Lord.
+              {homeSettings.communitySubtext}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/roast">Roast me</Button>
