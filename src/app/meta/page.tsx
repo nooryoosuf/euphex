@@ -40,7 +40,7 @@ export default function MetaPage() {
     }
   }, []);
 
-  // Map normalized hero slug -> Euphex / Aurex / Xorex players who play it
+  // Map normalized hero slug -> Euphex / Aurex players who play it
   const playersByHero = useMemo(() => {
     const map = new Map<string, typeof players>();
     const add = (heroKey: string, p: (typeof players)[number]) => {
@@ -170,7 +170,7 @@ export default function MetaPage() {
                   ? "border-[var(--accent)] bg-[var(--accent)]/15 text-white"
                   : "border-white/12 text-white/55 hover:text-white hover:border-white/30",
               )}
-              title="Only show heroes played by Euphex, Aurex, or Xorex"
+              title="Only show heroes played by Euphex or Aurex"
             >
               <Users className="size-3.5" />
               Squad picks

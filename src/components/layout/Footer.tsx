@@ -36,7 +36,7 @@ export function Footer() {
             </button>
             <p className="label mt-5 text-[var(--accent)]">{siteConfig.org.tagline}</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/50">
-              {siteConfig.org.fullName} — {siteConfig.org.game}. Three squads. One standard.
+              {siteConfig.org.fullName} — {siteConfig.org.game}. Two squads. One standard.
             </p>
             <div className="mt-5">
               <p className="label text-white/35 mb-2">Contact</p>

@@ -12,7 +12,7 @@ export const siteConfig = {
     shortGame: "MLBB",
     founded: 2023,
     description:
-      "Euphex is a competitive Mobile Legends: Bang Bang esports organization fielding three squads under one standard — Euphex, Aurex, and Xorex.",
+      "Euphex is a competitive Mobile Legends: Bang Bang esports organization fielding two squads under one standard — Euphex and Aurex.",
     url: "https://euphex.mv",
   },
   theme: {

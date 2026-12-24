@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Euphex",
   },
   description: siteConfig.org.description,
-  keywords: ["Euphex", "Aurex", "Xorex", "MLBB", "Mobile Legends", "esports", "Maldives", "euphex.mv"],
+  keywords: ["Euphex", "Aurex", "MLBB", "Mobile Legends", "esports", "Maldives", "euphex.mv"],
   authors: [{ name: siteConfig.org.fullName }],
   creator: siteConfig.org.fullName,
   openGraph: {
