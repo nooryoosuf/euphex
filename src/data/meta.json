@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-23",
+  "snapshot": "2026-12-24",
   "patch": "2.2.38",
   "source": "MLBBDex hero statistics — all ranks, rolling 7 days, patch 2.2.38",
   "attribution": "Data: MLBBDex tier list and statistics, derived from official Mobile Legends ranked data. MLBBDex is an independent fan site, not affiliated with Moonton.",
@@ -10,36 +10,36 @@
       "name": "Hirara",
       "lane": "Jungle",
       "tier": "S+",
-      "winRate": 52.8,
+      "winRate": 52.7,
       "pickRate": 0.8,
-      "banRate": 60.2
+      "banRate": 61
     },
     {
       "slug": "belerick",
       "name": "Belerick",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 52.1,
+      "winRate": 52,
       "pickRate": 1.7,
-      "banRate": 45.3
+      "banRate": 46.3
     },
     {
       "slug": "sun",
       "name": "Sun",
       "lane": "Exp Lane / Jungle",
       "tier": "S+",
-      "winRate": 51.9,
+      "winRate": 51.8,
       "pickRate": 1.6,
-      "banRate": 41.4
+      "banRate": 42.1
     },
     {
       "slug": "estes",
       "name": "Estes",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 51.8,
+      "winRate": 51.9,
       "pickRate": 0.6,
-      "banRate": 41.4
+      "banRate": 42.2
     },
     {
       "slug": "obsidia",
@@ -57,16 +57,16 @@
       "tier": "S+",
       "winRate": 56.3,
       "pickRate": 1,
-      "banRate": 14
+      "banRate": 14.7
     },
     {
       "slug": "saber",
       "name": "Saber",
       "lane": "Jungle / Roam",
       "tier": "S+",
-      "winRate": 50.2,
+      "winRate": 50.3,
       "pickRate": 1.2,
-      "banRate": 28.3
+      "banRate": 29.4
     },
     {
       "slug": "carmilla",
@@ -75,7 +75,7 @@
       "tier": "S+",
       "winRate": 53.2,
       "pickRate": 1.3,
-      "banRate": 17.1
+      "banRate": 17.8
     },
     {
       "slug": "gloo",
@@ -84,16 +84,16 @@
       "tier": "S+",
       "winRate": 51.8,
       "pickRate": 0.6,
-      "banRate": 20.8
+      "banRate": 21.1
     },
     {
       "slug": "minotaur",
       "name": "Minotaur",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 55.3,
+      "winRate": 55.2,
       "pickRate": 0.9,
-      "banRate": 6.6
+      "banRate": 6.8
     },
     {
       "slug": "lukas",
@@ -101,8 +101,8 @@
       "lane": "Exp Lane / Jungle",
       "tier": "S+",
       "winRate": 52.4,
-      "pickRate": 0.9,
-      "banRate": 14.9
+      "pickRate": 0.8,
+      "banRate": 15.1
     },
     {
       "slug": "bruno",
@@ -110,8 +110,8 @@
       "lane": "Gold Lane",
       "tier": "S+",
       "winRate": 56.2,
-      "pickRate": 0.9,
-      "banRate": 2
+      "pickRate": 1,
+      "banRate": 2.2
     },
     {
       "slug": "rafaela",
@@ -120,61 +120,52 @@
       "tier": "S+",
       "winRate": 55.5,
       "pickRate": 0.7,
-      "banRate": 4.5
+      "banRate": 4.6
     },
     {
       "slug": "marcel",
       "name": "Marcel",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 59.6,
+      "winRate": 59.5,
       "pickRate": 0.3,
-      "banRate": 38.4
+      "banRate": 39.4
     },
     {
       "slug": "argus",
       "name": "Argus",
       "lane": "Exp Lane",
       "tier": "S+",
-      "winRate": 57.5,
+      "winRate": 57.6,
       "pickRate": 0.7,
-      "banRate": 2.3
+      "banRate": 2.5
     },
     {
       "slug": "khufra",
       "name": "Khufra",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 56.7,
+      "winRate": 56.6,
       "pickRate": 0.5,
-      "banRate": 3.4
+      "banRate": 3.6
     },
     {
       "slug": "diggie",
       "name": "Diggie",
       "lane": "Roam",
       "tier": "S+",
-      "winRate": 56.1,
+      "winRate": 56,
       "pickRate": 0.2,
-      "banRate": 4.9
-    },
-    {
-      "slug": "masha",
-      "name": "Masha",
-      "lane": "Exp Lane",
-      "tier": "S+",
-      "winRate": 54.3,
-      "pickRate": 0.2,
-      "banRate": 6.7
+      "banRate": 5.2
     },
     {
       "slug": "dori",
       "name": "Dori",
       "lane": "Mid Lane",
       "tier": "S",
-      "winRate": 47.9,
-      "pickRate": 0.9,
-      "banRate": 31.5
+      "winRate": 48.1,
+      "pickRate": 0.8,
+      "banRate": 30.8
     },
     {
       "slug": "eudora",
@@ -183,16 +174,7 @@
       "tier": "S",
       "winRate": 49.9,
       "pickRate": 1.7,
-      "banRate": 24.1
-    },
-    {
-      "slug": "guinevere",
-      "name": "Guinevere",
-      "lane": "Exp Lane",
-      "tier": "S",
-      "winRate": 53.6,
-      "pickRate": 1.3,
-      "banRate": 4.2
+      "banRate": 24.3
     },
     {
       "slug": "valir",
@@ -201,6 +183,15 @@
       "tier": "S",
       "winRate": 53.4,
       "pickRate": 1.2,
+      "banRate": 4.6
+    },
+    {
+      "slug": "guinevere",
+      "name": "Guinevere",
+      "lane": "Exp Lane",
+      "tier": "S",
+      "winRate": 53.4,
+      "pickRate": 1.3,
       "banRate": 4.5
     },
     {
@@ -208,25 +199,25 @@
       "name": "Nolan",
       "lane": "Jungle",
       "tier": "S",
-      "winRate": 47.1,
+      "winRate": 46.9,
       "pickRate": 1.4,
-      "banRate": 24.9
+      "banRate": 24.8
     },
     {
       "slug": "xavier",
       "name": "Xavier",
       "lane": "Mid Lane",
       "tier": "S",
-      "winRate": 53.4,
-      "pickRate": 1.9,
-      "banRate": 2.7
+      "winRate": 53.2,
+      "pickRate": 2,
+      "banRate": 3
     },
     {
       "slug": "alice",
       "name": "Alice",
       "lane": "Exp Lane / Jungle",
       "tier": "S",
-      "winRate": 50.7,
+      "winRate": 50.6,
       "pickRate": 0.8,
       "banRate": 12.1
     },
@@ -237,34 +228,34 @@
       "tier": "S",
       "winRate": 53.7,
       "pickRate": 0.6,
-      "banRate": 2.9
+      "banRate": 3
     },
     {
       "slug": "kaja",
       "name": "Kaja",
       "lane": "Roam",
       "tier": "S",
-      "winRate": 50.6,
+      "winRate": 50.7,
       "pickRate": 0.6,
-      "banRate": 10.4
+      "banRate": 10.8
+    },
+    {
+      "slug": "angela",
+      "name": "Angela",
+      "lane": "Roam",
+      "tier": "S",
+      "winRate": 50.1,
+      "pickRate": 1.8,
+      "banRate": 12.1
     },
     {
       "slug": "ling",
       "name": "Ling",
       "lane": "Jungle",
       "tier": "S",
-      "winRate": 53.8,
+      "winRate": 53.9,
       "pickRate": 0.7,
-      "banRate": 0.6
-    },
-    {
-      "slug": "melissa",
-      "name": "Melissa",
-      "lane": "Gold Lane",
-      "tier": "S",
-      "winRate": 53.6,
-      "pickRate": 0.6,
-      "banRate": 0.9
+      "banRate": 0.7
     },
     {
       "slug": "kalea",
@@ -273,23 +264,32 @@
       "tier": "S",
       "winRate": 51.5,
       "pickRate": 0.5,
-      "banRate": 6.7
+      "banRate": 6.8
     },
     {
       "slug": "popol-and-kupa",
       "name": "Popol and Kupa",
       "lane": "Jungle / Gold Lane",
       "tier": "S",
-      "winRate": 54.1,
+      "winRate": 54.4,
       "pickRate": 0.4,
       "banRate": 0.4
+    },
+    {
+      "slug": "melissa",
+      "name": "Melissa",
+      "lane": "Gold Lane",
+      "tier": "S",
+      "winRate": 53.5,
+      "pickRate": 0.6,
+      "banRate": 0.9
     },
     {
       "slug": "aulus",
       "name": "Aulus",
       "lane": "Jungle / Exp Lane",
       "tier": "S",
-      "winRate": 53.4,
+      "winRate": 53.5,
       "pickRate": 0.4,
       "banRate": 2.1
     },
@@ -298,9 +298,18 @@
       "name": "Natan",
       "lane": "Gold Lane",
       "tier": "S",
-      "winRate": 53.3,
+      "winRate": 53.2,
       "pickRate": 0.6,
       "banRate": 0.5
+    },
+    {
+      "slug": "aldous",
+      "name": "Aldous",
+      "lane": "Exp Lane",
+      "tier": "S",
+      "winRate": 52.9,
+      "pickRate": 0.6,
+      "banRate": 0.9
     },
     {
       "slug": "bane",
@@ -312,11 +321,20 @@
       "banRate": 0.2
     },
     {
+      "slug": "masha",
+      "name": "Masha",
+      "lane": "Exp Lane",
+      "tier": "S",
+      "winRate": 54.3,
+      "pickRate": 0.2,
+      "banRate": 6.3
+    },
+    {
       "slug": "edith",
       "name": "Edith",
       "lane": "Exp Lane",
       "tier": "S",
-      "winRate": 53.6,
+      "winRate": 53.5,
       "pickRate": 0.3,
       "banRate": 0.2
     },
@@ -325,25 +343,16 @@
       "name": "Lolita",
       "lane": "Roam",
       "tier": "S",
-      "winRate": 55.7,
+      "winRate": 55.6,
       "pickRate": 0.1,
       "banRate": 0.2
-    },
-    {
-      "slug": "angela",
-      "name": "Angela",
-      "lane": "Roam",
-      "tier": "A",
-      "winRate": 50.1,
-      "pickRate": 1.8,
-      "banRate": 11.7
     },
     {
       "slug": "hilda",
       "name": "Hilda",
       "lane": "Roam / Exp Lane",
       "tier": "A",
-      "winRate": 49.7,
+      "winRate": 49.8,
       "pickRate": 0.6,
       "banRate": 10.1
     },
@@ -352,9 +361,18 @@
       "name": "Hanabi",
       "lane": "Gold Lane",
       "tier": "A",
-      "winRate": 51.7,
+      "winRate": 51.8,
       "pickRate": 2.4,
       "banRate": 2.7
+    },
+    {
+      "slug": "suyou",
+      "name": "Suyou",
+      "lane": "Jungle",
+      "tier": "A",
+      "winRate": 51.4,
+      "pickRate": 1.5,
+      "banRate": 3.6
     },
     {
       "slug": "silvanna",
@@ -370,63 +388,36 @@
       "name": "Freya",
       "lane": "Exp Lane / Jungle",
       "tier": "A",
-      "winRate": 49.4,
+      "winRate": 49.3,
       "pickRate": 0.9,
-      "banRate": 9.9
-    },
-    {
-      "slug": "aldous",
-      "name": "Aldous",
-      "lane": "Exp Lane",
-      "tier": "A",
-      "winRate": 52.7,
-      "pickRate": 0.6,
-      "banRate": 0.9
-    },
-    {
-      "slug": "suyou",
-      "name": "Suyou",
-      "lane": "Jungle",
-      "tier": "A",
-      "winRate": 51.3,
-      "pickRate": 1.5,
-      "banRate": 3.5
-    },
-    {
-      "slug": "irithel",
-      "name": "Irithel",
-      "lane": "Gold Lane",
-      "tier": "A",
-      "winRate": 52.9,
-      "pickRate": 0.4,
-      "banRate": 0.2
+      "banRate": 9.8
     },
     {
       "slug": "lunox",
       "name": "Lunox",
       "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 51.8,
+      "winRate": 51.9,
       "pickRate": 0.7,
-      "banRate": 1.6
+      "banRate": 1.7
+    },
+    {
+      "slug": "irithel",
+      "name": "Irithel",
+      "lane": "Gold Lane",
+      "tier": "A",
+      "winRate": 52.7,
+      "pickRate": 0.4,
+      "banRate": 0.2
     },
     {
       "slug": "paquito",
       "name": "Paquito",
       "lane": "Exp Lane / Jungle",
       "tier": "A",
-      "winRate": 50.6,
+      "winRate": 50.5,
       "pickRate": 1,
-      "banRate": 4.7
-    },
-    {
-      "slug": "zetian",
-      "name": "Zetian",
-      "lane": "Mid Lane",
-      "tier": "A",
-      "winRate": 51.2,
-      "pickRate": 1.5,
-      "banRate": 2.6
+      "banRate": 4.8
     },
     {
       "slug": "benedetta",
@@ -442,27 +433,36 @@
       "name": "Atlas",
       "lane": "Roam",
       "tier": "A",
-      "winRate": 51.1,
+      "winRate": 51,
       "pickRate": 0.6,
-      "banRate": 3.2
+      "banRate": 3.3
     },
     {
-      "slug": "fredrinn",
-      "name": "Fredrinn",
-      "lane": "Jungle",
+      "slug": "zetian",
+      "name": "Zetian",
+      "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 51.8,
-      "pickRate": 0.5,
-      "banRate": 1.4
+      "winRate": 51,
+      "pickRate": 1.5,
+      "banRate": 2.6
     },
     {
       "slug": "kagura",
       "name": "Kagura",
       "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 51.8,
+      "winRate": 51.7,
       "pickRate": 0.7,
       "banRate": 0.8
+    },
+    {
+      "slug": "fredrinn",
+      "name": "Fredrinn",
+      "lane": "Jungle",
+      "tier": "A",
+      "winRate": 51.6,
+      "pickRate": 0.5,
+      "banRate": 1.4
     },
     {
       "slug": "gord",
@@ -478,35 +478,8 @@
       "name": "Cyclops",
       "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 51.7,
-      "pickRate": 0.6,
-      "banRate": 0.3
-    },
-    {
-      "slug": "kadita",
-      "name": "Kadita",
-      "lane": "Mid Lane",
-      "tier": "A",
-      "winRate": 51.2,
-      "pickRate": 0.7,
-      "banRate": 1.4
-    },
-    {
-      "slug": "uranus",
-      "name": "Uranus",
-      "lane": "Exp Lane",
-      "tier": "A",
       "winRate": 51.6,
-      "pickRate": 0.4,
-      "banRate": 0.6
-    },
-    {
-      "slug": "zhask",
-      "name": "Zhask",
-      "lane": "Mid Lane",
-      "tier": "A",
-      "winRate": 52.1,
-      "pickRate": 0.3,
+      "pickRate": 0.6,
       "banRate": 0.3
     },
     {
@@ -514,7 +487,7 @@
       "name": "Yi Sun-shin",
       "lane": "Jungle",
       "tier": "A",
-      "winRate": 50.8,
+      "winRate": 50.9,
       "pickRate": 1.1,
       "banRate": 1.9
     },
@@ -523,18 +496,27 @@
       "name": "Karina",
       "lane": "Jungle",
       "tier": "A",
-      "winRate": 48.3,
+      "winRate": 48.2,
       "pickRate": 1,
-      "banRate": 9.6
+      "banRate": 9.9
     },
     {
-      "slug": "sora",
-      "name": "Sora",
-      "lane": "Exp Lane",
+      "slug": "kadita",
+      "name": "Kadita",
+      "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 50,
-      "pickRate": 0.8,
-      "banRate": 4.2
+      "winRate": 51,
+      "pickRate": 0.7,
+      "banRate": 1.5
+    },
+    {
+      "slug": "zhask",
+      "name": "Zhask",
+      "lane": "Mid Lane",
+      "tier": "A",
+      "winRate": 52,
+      "pickRate": 0.3,
+      "banRate": 0.3
     },
     {
       "slug": "badang",
@@ -543,52 +525,43 @@
       "tier": "A",
       "winRate": 50.2,
       "pickRate": 1.3,
-      "banRate": 3.2
+      "banRate": 3.4
+    },
+    {
+      "slug": "uranus",
+      "name": "Uranus",
+      "lane": "Exp Lane",
+      "tier": "A",
+      "winRate": 51.4,
+      "pickRate": 0.5,
+      "banRate": 0.6
+    },
+    {
+      "slug": "sora",
+      "name": "Sora",
+      "lane": "Exp Lane",
+      "tier": "A",
+      "winRate": 49.9,
+      "pickRate": 0.8,
+      "banRate": 4.3
     },
     {
       "slug": "lesley",
       "name": "Lesley",
       "lane": "Gold Lane",
       "tier": "A",
-      "winRate": 48.6,
+      "winRate": 48.7,
       "pickRate": 2.2,
-      "banRate": 8.2
+      "banRate": 8.5
     },
     {
       "slug": "natalia",
       "name": "Natalia",
       "lane": "Jungle / Roam",
       "tier": "A",
-      "winRate": 50.6,
+      "winRate": 50.7,
       "pickRate": 0.3,
       "banRate": 1.8
-    },
-    {
-      "slug": "terizla",
-      "name": "Terizla",
-      "lane": "Exp Lane",
-      "tier": "A",
-      "winRate": 51.3,
-      "pickRate": 0.4,
-      "banRate": 0.2
-    },
-    {
-      "slug": "brody",
-      "name": "Brody",
-      "lane": "Gold Lane",
-      "tier": "A",
-      "winRate": 50.7,
-      "pickRate": 0.7,
-      "banRate": 0.8
-    },
-    {
-      "slug": "x-borg",
-      "name": "X.Borg",
-      "lane": "Exp Lane",
-      "tier": "A",
-      "winRate": 50.5,
-      "pickRate": 0.5,
-      "banRate": 1.3
     },
     {
       "slug": "clint",
@@ -600,31 +573,58 @@
       "banRate": 0.5
     },
     {
-      "slug": "ruby",
-      "name": "Ruby",
+      "slug": "x-borg",
+      "name": "X.Borg",
       "lane": "Exp Lane",
       "tier": "A",
-      "winRate": 50.8,
-      "pickRate": 0.4,
-      "banRate": 0.5
+      "winRate": 50.5,
+      "pickRate": 0.5,
+      "banRate": 1.3
     },
     {
       "slug": "selena",
       "name": "Selena",
       "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 50.1,
-      "pickRate": 1,
+      "winRate": 50.3,
+      "pickRate": 1.1,
       "banRate": 1.7
     },
     {
-      "slug": "lapu-lapu",
-      "name": "Lapu-Lapu",
+      "slug": "ruby",
+      "name": "Ruby",
       "lane": "Exp Lane",
       "tier": "A",
+      "winRate": 50.9,
+      "pickRate": 0.4,
+      "banRate": 0.5
+    },
+    {
+      "slug": "terizla",
+      "name": "Terizla",
+      "lane": "Exp Lane",
+      "tier": "A",
+      "winRate": 51,
+      "pickRate": 0.4,
+      "banRate": 0.2
+    },
+    {
+      "slug": "brody",
+      "name": "Brody",
+      "lane": "Gold Lane",
+      "tier": "A",
       "winRate": 50.6,
-      "pickRate": 0.5,
-      "banRate": 0.4
+      "pickRate": 0.7,
+      "banRate": 0.8
+    },
+    {
+      "slug": "hanzo",
+      "name": "Hanzo",
+      "lane": "Jungle",
+      "tier": "A",
+      "winRate": 49.9,
+      "pickRate": 0.3,
+      "banRate": 2.6
     },
     {
       "slug": "moskov",
@@ -640,16 +640,25 @@
       "name": "Phoveus",
       "lane": "Exp Lane",
       "tier": "A",
-      "winRate": 50.3,
+      "winRate": 50.4,
       "pickRate": 0.3,
       "banRate": 1.1
+    },
+    {
+      "slug": "lapu-lapu",
+      "name": "Lapu-Lapu",
+      "lane": "Exp Lane",
+      "tier": "A",
+      "winRate": 50.4,
+      "pickRate": 0.5,
+      "banRate": 0.4
     },
     {
       "slug": "joy",
       "name": "Joy",
       "lane": "Jungle",
       "tier": "A",
-      "winRate": 51.1,
+      "winRate": 50.9,
       "pickRate": 0.3,
       "banRate": 1
     },
@@ -658,7 +667,7 @@
       "name": "Khaleed",
       "lane": "Roam / Exp Lane",
       "tier": "A",
-      "winRate": 51.1,
+      "winRate": 50.9,
       "pickRate": 0.1,
       "banRate": 0.1
     },
@@ -667,27 +676,9 @@
       "name": "Yve",
       "lane": "Mid Lane",
       "tier": "A",
-      "winRate": 52.3,
+      "winRate": 52,
       "pickRate": 0,
       "banRate": 0
-    },
-    {
-      "slug": "leomord",
-      "name": "Leomord",
-      "lane": "Jungle",
-      "tier": "A",
-      "winRate": 50.4,
-      "pickRate": 0.2,
-      "banRate": 0.4
-    },
-    {
-      "slug": "hanzo",
-      "name": "Hanzo",
-      "lane": "Jungle",
-      "tier": "B",
-      "winRate": 49.7,
-      "pickRate": 0.3,
-      "banRate": 2.6
     },
     {
       "slug": "beatrix",
@@ -723,16 +714,7 @@
       "tier": "B",
       "winRate": 49.4,
       "pickRate": 1.2,
-      "banRate": 2.1
-    },
-    {
-      "slug": "yu-zhong",
-      "name": "Yu Zhong",
-      "lane": "Exp Lane",
-      "tier": "B",
-      "winRate": 49.6,
-      "pickRate": 0.7,
-      "banRate": 1.1
+      "banRate": 2.2
     },
     {
       "slug": "cecilion",
@@ -748,9 +730,27 @@
       "name": "Jawhead",
       "lane": "Exp Lane / Roam",
       "tier": "B",
-      "winRate": 49.7,
+      "winRate": 49.6,
       "pickRate": 0.5,
       "banRate": 0.5
+    },
+    {
+      "slug": "yu-zhong",
+      "name": "Yu Zhong",
+      "lane": "Exp Lane",
+      "tier": "B",
+      "winRate": 49.5,
+      "pickRate": 0.7,
+      "banRate": 1
+    },
+    {
+      "slug": "vale",
+      "name": "Vale",
+      "lane": "Mid Lane",
+      "tier": "B",
+      "winRate": 49.7,
+      "pickRate": 0.4,
+      "banRate": 0.1
     },
     {
       "slug": "karrie",
@@ -766,81 +766,90 @@
       "name": "Alucard",
       "lane": "Jungle",
       "tier": "B",
-      "winRate": 49.6,
-      "pickRate": 0.4,
-      "banRate": 0.2
-    },
-    {
-      "slug": "vale",
-      "name": "Vale",
-      "lane": "Mid Lane",
-      "tier": "B",
       "winRate": 49.5,
       "pickRate": 0.4,
-      "banRate": 0.1
-    },
-    {
-      "slug": "ixia",
-      "name": "Ixia",
-      "lane": "Gold Lane",
-      "tier": "B",
-      "winRate": 49.4,
-      "pickRate": 0.8,
-      "banRate": 0.6
+      "banRate": 0.2
     },
     {
       "slug": "esmeralda",
       "name": "Esmeralda",
       "lane": "Exp Lane",
       "tier": "B",
-      "winRate": 48.5,
-      "pickRate": 0.8,
-      "banRate": 2.3
+      "winRate": 48.7,
+      "pickRate": 0.9,
+      "banRate": 2.4
     },
     {
-      "slug": "arlott",
-      "name": "Arlott",
-      "lane": "Exp Lane",
-      "tier": "B",
-      "winRate": 48.8,
-      "pickRate": 0.5,
-      "banRate": 0.8
-    },
-    {
-      "slug": "johnson",
-      "name": "Johnson",
-      "lane": "Roam",
-      "tier": "B",
-      "winRate": 48.6,
-      "pickRate": 0.8,
-      "banRate": 1.5
-    },
-    {
-      "slug": "aamon",
-      "name": "Aamon",
-      "lane": "Jungle",
-      "tier": "B",
-      "winRate": 48.4,
-      "pickRate": 0.7,
-      "banRate": 2
-    },
-    {
-      "slug": "claude",
-      "name": "Claude",
+      "slug": "ixia",
+      "name": "Ixia",
       "lane": "Gold Lane",
       "tier": "B",
-      "winRate": 49,
-      "pickRate": 0.7,
-      "banRate": 0.2
+      "winRate": 49.2,
+      "pickRate": 0.8,
+      "banRate": 0.7
     },
     {
       "slug": "gusion",
       "name": "Gusion",
       "lane": "Jungle / Mid Lane",
       "tier": "B",
-      "winRate": 48.4,
+      "winRate": 48.6,
       "pickRate": 1.2,
-      "banRate": 2.4
+      "banRate": 2.5
+    },
+    {
+      "slug": "aamon",
+      "name": "Aamon",
+      "lane": "Jungle",
+      "tier": "B",
+      "winRate": 48.5,
+      "pickRate": 0.7,
+      "banRate": 2.1
+    },
+    {
+      "slug": "johnson",
+      "name": "Johnson",
+      "lane": "Roam",
+      "tier": "B",
+      "winRate": 48.7,
+      "pickRate": 0.8,
+      "banRate": 1.6
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
+      "lane": "Gold Lane",
+      "tier": "B",
+      "winRate": 49.1,
+      "pickRate": 0.7,
+      "banRate": 0.2
+    },
+    {
+      "slug": "odette",
+      "name": "Odette",
+      "lane": "Mid Lane",
+      "tier": "B",
+      "winRate": 48.9,
+      "pickRate": 0.5,
+      "banRate": 0.2
+    },
+    {
+      "slug": "julian",
+      "name": "Julian",
+      "lane": "Jungle / Exp Lane",
+      "tier": "B",
+      "winRate": 48.8,
+      "pickRate": 0.6,
+      "banRate": 0.5
+    },
+    {
+      "slug": "arlott",
+      "name": "Arlott",
+      "lane": "Exp Lane",
+      "tier": "B",
+      "winRate": 48.6,
+      "pickRate": 0.5,
+      "banRate": 0.8
     },
     {
       "slug": "lylia",
@@ -852,22 +861,13 @@
       "banRate": 0.3
     },
     {
-      "slug": "odette",
-      "name": "Odette",
-      "lane": "Mid Lane",
+      "slug": "miya",
+      "name": "Miya",
+      "lane": "Gold Lane",
       "tier": "B",
-      "winRate": 48.8,
-      "pickRate": 0.5,
-      "banRate": 0.2
-    },
-    {
-      "slug": "julian",
-      "name": "Julian",
-      "lane": "Jungle / Exp Lane",
-      "tier": "B",
-      "winRate": 48.7,
-      "pickRate": 0.6,
-      "banRate": 0.5
+      "winRate": 48.5,
+      "pickRate": 2.1,
+      "banRate": 2.3
     },
     {
       "slug": "yin",
@@ -876,32 +876,23 @@
       "tier": "B",
       "winRate": 48.3,
       "pickRate": 0.7,
-      "banRate": 1.6
-    },
-    {
-      "slug": "miya",
-      "name": "Miya",
-      "lane": "Gold Lane",
-      "tier": "B",
-      "winRate": 48.4,
-      "pickRate": 2.1,
-      "banRate": 2.3
+      "banRate": 1.7
     },
     {
       "slug": "hayabusa",
       "name": "Hayabusa",
       "lane": "Jungle",
       "tier": "B",
-      "winRate": 48.3,
-      "pickRate": 0.7,
-      "banRate": 1.1
+      "winRate": 48.4,
+      "pickRate": 0.8,
+      "banRate": 1.2
     },
     {
       "slug": "vexana",
       "name": "Vexana",
       "lane": "Mid Lane",
       "tier": "B",
-      "winRate": 48.6,
+      "winRate": 48.7,
       "pickRate": 1.2,
       "banRate": 0.6
     },
@@ -910,16 +901,25 @@
       "name": "Cici",
       "lane": "Exp Lane",
       "tier": "B",
-      "winRate": 48,
+      "winRate": 48.1,
       "pickRate": 0.4,
-      "banRate": 0.8
+      "banRate": 0.7
+    },
+    {
+      "slug": "layla",
+      "name": "Layla",
+      "lane": "Gold Lane",
+      "tier": "B",
+      "winRate": 48.4,
+      "pickRate": 1.2,
+      "banRate": 0.9
     },
     {
       "slug": "aurora",
       "name": "Aurora",
       "lane": "Mid Lane",
       "tier": "B",
-      "winRate": 48.4,
+      "winRate": 48.3,
       "pickRate": 0.7,
       "banRate": 0.3
     },
@@ -933,13 +933,13 @@
       "banRate": 1.8
     },
     {
-      "slug": "layla",
-      "name": "Layla",
-      "lane": "Gold Lane",
+      "slug": "leomord",
+      "name": "Leomord",
+      "lane": "Jungle",
       "tier": "B",
-      "winRate": 48.2,
-      "pickRate": 1.2,
-      "banRate": 0.9
+      "winRate": 50.4,
+      "pickRate": 0.2,
+      "banRate": 0.4
     },
     {
       "slug": "akai",
@@ -955,7 +955,7 @@
       "name": "Zhuxin",
       "lane": "Mid Lane",
       "tier": "B",
-      "winRate": 50.3,
+      "winRate": 50.2,
       "pickRate": 0.2,
       "banRate": 0.2
     },
@@ -973,34 +973,25 @@
       "name": "Faramis",
       "lane": "Mid Lane / Roam",
       "tier": "B",
-      "winRate": 50,
+      "winRate": 49.9,
       "pickRate": 0.1,
-      "banRate": 0.2
+      "banRate": 0.3
     },
     {
       "slug": "harith",
       "name": "Harith",
       "lane": "Gold Lane",
       "tier": "B",
-      "winRate": 49.7,
+      "winRate": 49.6,
       "pickRate": 0.2,
       "banRate": 0.1
-    },
-    {
-      "slug": "chip",
-      "name": "Chip",
-      "lane": "Roam",
-      "tier": "B",
-      "winRate": 48.2,
-      "pickRate": 0,
-      "banRate": 0.3
     },
     {
       "slug": "hylos",
       "name": "Hylos",
       "lane": "Roam",
       "tier": "B",
-      "winRate": 49.4,
+      "winRate": 49.3,
       "pickRate": 0.2,
       "banRate": 0.2
     },
@@ -1009,7 +1000,7 @@
       "name": "Helcurt",
       "lane": "Jungle / Roam",
       "tier": "C",
-      "winRate": 46.7,
+      "winRate": 46.8,
       "pickRate": 0.7,
       "banRate": 3.5
     },
@@ -1018,7 +1009,7 @@
       "name": "Kimmy",
       "lane": "Mid Lane / Gold Lane",
       "tier": "C",
-      "winRate": 47.7,
+      "winRate": 47.8,
       "pickRate": 0.6,
       "banRate": 0.4
     },
@@ -1027,7 +1018,7 @@
       "name": "Harley",
       "lane": "Jungle / Mid Lane",
       "tier": "C",
-      "winRate": 47.3,
+      "winRate": 47.4,
       "pickRate": 0.8,
       "banRate": 1.7
     },
@@ -1036,7 +1027,7 @@
       "name": "Chang'e",
       "lane": "Mid Lane",
       "tier": "C",
-      "winRate": 47.5,
+      "winRate": 47.6,
       "pickRate": 0.5,
       "banRate": 0.2
     },
@@ -1045,7 +1036,7 @@
       "name": "Grock",
       "lane": "Roam",
       "tier": "C",
-      "winRate": 46.4,
+      "winRate": 46.6,
       "pickRate": 0.3,
       "banRate": 0.5
     },
@@ -1054,43 +1045,43 @@
       "name": "Lancelot",
       "lane": "Jungle",
       "tier": "C",
-      "winRate": 47.1,
+      "winRate": 46.8,
       "pickRate": 0.9,
-      "banRate": 1.6
+      "banRate": 1.5
     },
     {
       "slug": "martis",
       "name": "Martis",
       "lane": "Jungle / Exp Lane",
       "tier": "C",
-      "winRate": 46.5,
-      "pickRate": 0.5,
+      "winRate": 46.8,
+      "pickRate": 0.6,
       "banRate": 0.4
-    },
-    {
-      "slug": "zilong",
-      "name": "Zilong",
-      "lane": "Exp Lane",
-      "tier": "C",
-      "winRate": 46.9,
-      "pickRate": 1.6,
-      "banRate": 1.4
     },
     {
       "slug": "alpha",
       "name": "Alpha",
       "lane": "Jungle / Exp Lane",
       "tier": "C",
-      "winRate": 47,
+      "winRate": 47.1,
       "pickRate": 1.1,
       "banRate": 0.5
+    },
+    {
+      "slug": "zilong",
+      "name": "Zilong",
+      "lane": "Exp Lane",
+      "tier": "C",
+      "winRate": 47,
+      "pickRate": 1.5,
+      "banRate": 1.4
     },
     {
       "slug": "nana",
       "name": "Nana",
       "lane": "Mid Lane",
       "tier": "C",
-      "winRate": 46.5,
+      "winRate": 46.6,
       "pickRate": 1.4,
       "banRate": 2.1
     },
@@ -1099,7 +1090,7 @@
       "name": "Dyrroth",
       "lane": "Exp Lane / Jungle",
       "tier": "C",
-      "winRate": 46.7,
+      "winRate": 46.6,
       "pickRate": 1.4,
       "banRate": 1.1
     },
@@ -1110,7 +1101,7 @@
       "tier": "C",
       "winRate": 45.1,
       "pickRate": 1.1,
-      "banRate": 3.1
+      "banRate": 3
     },
     {
       "slug": "tigreal",
@@ -1119,32 +1110,41 @@
       "tier": "C",
       "winRate": 44.4,
       "pickRate": 2,
-      "banRate": 5.3
+      "banRate": 5.4
     },
     {
       "slug": "franco",
       "name": "Franco",
       "lane": "Roam",
       "tier": "C",
-      "winRate": 43.4,
+      "winRate": 43.6,
       "pickRate": 1.2,
-      "banRate": 3.1
+      "banRate": 3.2
     },
     {
       "slug": "granger",
       "name": "Granger",
       "lane": "Gold Lane",
       "tier": "C",
-      "winRate": 43.7,
+      "winRate": 43.5,
       "pickRate": 1.4,
-      "banRate": 1.7
+      "banRate": 1.8
+    },
+    {
+      "slug": "chip",
+      "name": "Chip",
+      "lane": "Roam",
+      "tier": "C",
+      "winRate": 47.7,
+      "pickRate": 0,
+      "banRate": 0.3
     },
     {
       "slug": "baxia",
       "name": "Baxia",
       "lane": "Jungle / Roam",
       "tier": "C",
-      "winRate": 46.2,
+      "winRate": 46.3,
       "pickRate": 0,
       "banRate": 0.1
     },
@@ -1162,7 +1162,7 @@
       "name": "Luo Yi",
       "lane": "Mid Lane",
       "tier": "C",
-      "winRate": 47,
+      "winRate": 47.1,
       "pickRate": 0.1,
       "banRate": 0.1
     },
@@ -1191,7 +1191,7 @@
       "tier": "C",
       "winRate": 44,
       "pickRate": 0.6,
-      "banRate": 1.8
+      "banRate": 1.9
     },
     {
       "slug": "gatotkaca",
@@ -1207,7 +1207,7 @@
       "name": "Balmond",
       "lane": "Jungle / Exp Lane",
       "tier": "C",
-      "winRate": 44,
+      "winRate": 44.1,
       "pickRate": 0.5,
       "banRate": 0.3
     }
